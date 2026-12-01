@@ -13,18 +13,18 @@ class Solution {
 public:
     vector<vector<int>> levelOrder(TreeNode* root) {
         vector<vector<int>> Ans;
-        if (!root) return Ans;
-        queue<TreeNode*> q;
-        q.push(root);
-        while(!q.empty()){
+        if(!root) return Ans;
+        queue<TreeNode*> Q;
+        Q.push(root);
+        while(!Q.empty()){
+            int n = Q.size();
             vector<int> Level;
-            int n = q.size();
-            for (int i = 0; i < n; i++ ){
-                TreeNode* Temp = q.front();
-                q.pop();
+            for(int i = 0; i < n; i++){
+                TreeNode* Temp = Q.front();
+                Q.pop();
                 Level.push_back(Temp -> val);
-                if(Temp -> left) q.push(Temp -> left);
-                if(Temp -> right) q.push(Temp -> right);
+                if(Temp -> left) Q.push(Temp -> left);
+                if(Temp -> right) Q.push(Temp -> right);
             }
             Ans.push_back(Level);
         }
