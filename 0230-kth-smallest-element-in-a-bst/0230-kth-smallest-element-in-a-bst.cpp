@@ -13,19 +13,20 @@ class Solution {
 public:
     int kthSmallest(TreeNode* root, int k) {
         Count = k;
-        inorder(root);
+        find(root);
         return Ans;
+        
     }
 private:
     int Ans;
     int Count;
-    void inorder(TreeNode* node){
-        if (!node || Count == 0) return;
-        inorder(node -> left);
+    void find(TreeNode* node){
+        if (!node || Count == 0) return ;
+        find(node -> left);
         if(--Count == 0){
             Ans = node -> val;
             return;
         }
-        inorder(node -> right);
+        find(node -> right);
     }
 };
