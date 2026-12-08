@@ -16,16 +16,16 @@ public:
             pos[inorder[i]] = i;
         }
         int preInd = 0;
-        return build(preorder, inorder, preInd, 0, inorder.size() - 1);
+        return build(preorder, preInd, 0, inorder.size() - 1);
     }
 private:
     unordered_map<int, int> pos;
-    TreeNode* build(vector<int>& preorder, vector<int>& inorder, int& preInd, int left, int right){
-        if (left > right) return nullptr;
+    TreeNode* build(vector<int> preorder, int& preInd, int inLeft, int inRight){
+        if (inLeft > inRight) return nullptr;
         TreeNode* node = new TreeNode(preorder[preInd++]);
-        int mid = pos[node -> val];
-        node -> left = build(preorder, inorder, preInd, left, mid - 1);
-        node -> right = build(preorder, inorder, preInd, mid + 1, right);
+        int inMid = pos[node -> val];
+        node -> left = build(preorder, preInd, inLeft, inMid - 1);
+        node -> right = build(preorder, preInd, inMid + 1, inRight);
         return node;
     }
 };
