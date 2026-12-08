@@ -20,7 +20,7 @@ public:
     }
 private:
     unordered_map<int, int> pos;
-    TreeNode* build(vector<int> preorder, int& preInd, int inLeft, int inRight){
+    TreeNode* build(vector<int>& preorder, int& preInd, int inLeft, int inRight){
         if (inLeft > inRight) return nullptr;
         TreeNode* node = new TreeNode(preorder[preInd++]);
         int inMid = pos[node -> val];
